@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="shop-page">
+    <div class="shop-heading">
+        <p class="shop-eyebrow">YOUR CRAVEDASH ACTIVITY</p>
+        <h1>My Orders</h1>
+        <p>View your previous orders and follow their delivery progress.</p>
+    </div>
+
+    {% if orders %}
+
+    <div class="orders-list">
+
+        {% for order in orders %}
+        <div class="order-card">
+
+            <div class="order-card-top">
+                <div>
+                    <p class="order-reference">ORDER #{{ order.id }}</p>
+                    <h2>{{ order.restaurant }}</h2>
+                    <span class="order-date">{{ order.created }}</span>
+                </div>
+
+                <span class="status-pill">
+                    {{ order.status }}
+                </span>
+            </div>
+
+            <div class="order-card-details">
+                <div>
+                    <small>Order Amount</small>
+                    <strong>₹{{ "%.2f"|format(order.total) }}</strong>
+                </div>
+
+                <div>
+                    <small>Payment Method</small>
+                    <strong>{{ order.payment }}</strong>
+                </div>
+
+                <div>
+                    <small>Delivery To</small>
+                    <strong>{{ order.customer }}</strong>
+                </div>
+            </div>
+
+            <div class="order-card-bottom">
+                <span>Track your food delivery</span>
+                <a href="{{ url_for('order', oid=order.id) }}">
+                    View Order Tracking →
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+        <div class="empty-cart-icon">📦</div>
+        <h2>No orders yet</h2>
+        <p>Your placed orders will appear here.</p>
+        <a href="{{ url_for('home') }}" class="primary-shop-button">
+            Explore Restaurants →
+        </a>
+    </div>
+
+    {% endif %}
+</section>
+
+{% endblock %}

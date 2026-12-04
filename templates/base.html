@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CraveDash | Food Delivery{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">C</span>
+            <span>crave<span class="logo-orange">dash</span></span>
+        </a>
+
+        <div class="delivery-location">
+            <span class="location-icon">⌖</span>
+            <div>
+                <small>DELIVERING TO</small>
+                <strong>Chennai, Tamil Nadu</strong>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <a href="{{ url_for('home') }}">Restaurants</a>
+            <a href="{{ url_for('orders') }}">My Orders</a>
+
+            <a href="{{ url_for('view_cart') }}" class="cart-link">
+                🛒 Cart
+                <span class="cart-count">{{ cart_count }}</span>
+            </a>
+
+            {% if current_user %}
+            <span class="welcome-user">
+                Hi, {{ current_user.name }}
+            </span>
+
+            <form method="POST" action="{{ url_for('logout') }}"
+                  class="logout-form">
+                <button type="submit" class="logout-link">Logout</button>
+            </form>
+            {% endif %}
+        </nav>
+
+    </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <a href="{{ url_for('home') }}" class="footer-logo">
+            crave<span>dash</span>
+        </a>
+        <p>Good food. Good mood. Delivered with love.</p>
+        <small>© 2026 CraveDash. Demo food ordering website.</small>
+    </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

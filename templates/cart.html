@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="shop-page">
+    <div class="shop-heading">
+        <p class="shop-eyebrow">YOUR SELECTION</p>
+        <h1>Your Shopping Cart</h1>
+        <p>Review your favourite food before placing your order.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="shop-alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if items %}
+    <div class="cart-layout">
+
+        <div class="cart-items-panel">
+            <div class="panel-heading">
+                <h2>Cart Items</h2>
+                <span>{{ items|length }} items</span>
+            </div>
+
+            {% for item in items %}
+            <div class="cart-product">
+
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+
+                <div class="cart-product-info">
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.restaurant }}</p>
+                    <strong>₹{{ "%.2f"|format(item.price) }}</strong>
+                </div>
+
+                <form method="POST" action="{{ url_for('view_cart') }}"
+                      class="quantity-form">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <label>Quantity</label>
+                    <input type="number" name="qty"
+                           value="{{ item.qty }}" min="0" max="20">
+                    <button type="submit">Update</button>
+                </form>
+
+                <div class="cart-item-total">
+                    ₹{{ "%.2f"|format(item.price * item.qty) }}
+                </div>
+
+            </div>
+            {% endfor %}
+
+            <a href="{{ url_for('home') }}" class="continue-shopping">
+                ← Continue shopping
+            </a>
+        </div>
+
+        <aside class="cart-summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <strong>₹{{ "%.2f"|format(subtotal) }}</strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Discount</span>
+                <strong class="discount-value">
+                    - ₹{{ "%.2f"|format(discount) }}
+                </strong>
+            </div>
+
+            <div class="summary-line">
+                <span>Delivery fee</span>
+                <strong>₹{{ "%.2f"|format(fee) }}</strong>
+            </div>
+
+            <form method="POST" action="{{ url_for('promo') }}"
+                  class="promo-form">
+                <label>Promo code</label>
+                <div class="promo-input">
+                    <input type="text" name="code"
+                           placeholder="Enter FRESH10"
+                           value="{{ promo }}">
+                    <button type="submit">Apply</button>
+                </div>
+                <small>Use FRESH10 for a 10% discount.</small>
+            </form>
+
+            <div class="summary-total">
+                <span>Total Amount</span>
+                <strong>₹{{ "%.2f"|format(total) }}</strong>
+            </div>
+
+            <a href="{{ url_for('checkout') }}" class="primary-shop-button">
+                Proceed to Checkout →
+            </a>
+
+            <p class="secure-note">✓ Secure demo checkout</p>
+        </aside>
+
+    </div>
+
+    {% else %}
+    <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything delicious yet.</p>
+        <a href="{{ url_for('home') }}" class="primary-shop-button">
+            Explore Restaurants →
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

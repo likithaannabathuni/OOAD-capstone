@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="shop-page tracking-page">
+
+    <div class="shop-heading">
+        <p class="shop-eyebrow">ORDER UPDATE</p>
+        <h1>Track Your Order</h1>
+        <p>Follow the progress of your CraveDash delivery.</p>
+    </div>
+
+    <div class="tracking-container">
+
+        <div class="tracking-header">
+            <div>
+                <p class="order-reference">ORDER #{{ o.id }}</p>
+                <h2>{{ o.restaurant }}</h2>
+                <span class="order-date">Placed on {{ o.created }}</span>
+            </div>
+
+            <span class="status-pill">{{ o.status }}</span>
+        </div>
+
+        {% set stages = ["Pending", "Confirmed", "Preparing", "Out for delivery", "Delivered"] %}
+        {% set current_index = stages.index(o.status) if o.status in stages else 0 %}
+
+        <div class="tracking-progress">
+
+            {% for stage in stages %}
+            <div class="tracking-step
+                {% if loop.index0 < current_index %}completed
+                {% elif loop.index0 == current_index %}active
+                {% endif %}">
+
+                <div class="tracking-dot">
+                    {% if loop.index0 < current_index %}
+                        ✓
+                    {% else %}
+                        {{ loop.index }}
+                    {% endif %}
+                </div>
+
+                <div class="tracking-step-text">
+                    <strong>{{ stage }}</strong>
+                    {% if loop.index0 == current_index %}
+                        <small>Current status</small>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="tracking-section">
+            <h3>Items in your order</h3>
+
+            {% for item in items %}
+            <div class="tracking-item">
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+
+                <div class="tracking-item-info">
+                    <strong>{{ item.name }}</strong>
+                    <small>Quantity: {{ item.qty }}</small>
+                </div>
+
+                <strong>
+                    ₹{{ "%.2f"|format(item.price * item.qty) }}
+                </strong>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="tracking-section">
+            <h3>Delivery Information</h3>
+
+            <div class="tracking-info-line">
+                <span>Customer</span>
+                <strong>{{ o.customer }}</strong>
+            </div>
+
+            <div class="tracking-info-line">
+                <span>Phone</span>
+                <strong>{{ o.phone }}</strong>
+            </div>
+
+            <div class="tracking-info-line">
+                <span>Address</span>
+                <strong>{{ o.address }}</strong>
+            </div>
+
+            <div class="tracking-info-line">
+                <span>Payment</span>
+                <strong>{{ o.payment }}</strong>
+            </div>
+        </div>
+
+        <div class="tracking-total">
+            <span>Total Paid / Payable</span>
+            <strong>₹{{ "%.2f"|format(o.total) }}</strong>
+        </div>
+
+        {% if o.status in ["Pending", "Confirmed", "Preparing", "Out for delivery"] %}
+        <form method="POST"
+              action="{{ url_for('next_status', oid=o.id) }}"
+              class="tracking-demo-form">
+
+            <p>Demo feature: advance the order to its next status.</p>
+
+            <button type="submit" class="primary-shop-button">
+                Update Demo Order Status →
+            </button>
+        </form>
+        {% else %}
+        <div class="delivered-message">
+            ✓ Your order has been delivered successfully!
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('orders') }}" class="back-orders">
+            ← Back to My Orders
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

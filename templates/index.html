@@ -1,0 +1,276 @@
+
+{% extends "base.html" %}
+
+{% block title %}CraveDash | Discover Delicious Food{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <p class="hero-label">GOOD FOOD. GOOD MOOD.</p>
+
+            <h1>
+                Your next<br>
+                <span>delicious</span><br>
+                moment.
+            </h1>
+
+            <p class="hero-description">
+                Discover popular restaurants around you and get your
+                favourites delivered fresh to your door.
+            </p>
+
+            <a href="#restaurants" class="explore-button">
+                Explore restaurants →
+            </a>
+        </div>
+
+        <div class="hero-image-container">
+            <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1100&q=85"
+                alt="Delicious burger"
+                class="hero-image">
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="feature">
+        <span>⌁</span>
+        <div>
+            <strong>Quick delivery</strong>
+            <small>At your doorstep</small>
+        </div>
+    </div>
+
+    <div class="feature">
+        <span>♡</span>
+        <div>
+            <strong>Popular restaurants</strong>
+            <small>Handpicked for you</small>
+        </div>
+    </div>
+
+    <div class="feature">
+        <span>✓</span>
+        <div>
+            <strong>Easy checkout</strong>
+            <small>Simple ordering</small>
+        </div>
+    </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section class="restaurants-section" id="restaurants">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">HANDPICKED FOR YOU</p>
+            <h2>Popular restaurants <span>✦</span></h2>
+            <p class="restaurant-count">
+                {{ restaurants|length }} places to explore
+            </p>
+        </div>
+    </div>
+
+    <div class="restaurant-tools">
+
+        <input
+            type="text"
+            id="restaurantSearch"
+            class="restaurant-search"
+            placeholder="Search restaurants or cuisine...">
+
+        <div class="category-filters">
+            <button class="category-button active" data-category="all">
+                All
+            </button>
+            <button class="category-button" data-category="burgers">
+                Burgers
+            </button>
+            <button class="category-button" data-category="pizza">
+                Pizza
+            </button>
+            <button class="category-button" data-category="chicken">
+                Chicken
+            </button>
+            <button class="category-button" data-category="healthy">
+                Healthy
+            </button>
+            <button class="category-button" data-category="coffee">
+                Coffee
+            </button>
+            <button class="category-button" data-category="mexican">
+                Mexican
+            </button>
+        </div>
+
+    </div>
+
+    <div class="restaurant-grid" id="restaurantGrid">
+
+        {% for restaurant in restaurants %}
+
+        <article class="restaurant-card"
+                 data-name="{{ restaurant['name']|lower }}"
+                 data-cuisine="{{ restaurant['cuisine']|lower }}"
+                 data-category="{{ restaurant['category']|lower }}">
+
+            <a href="{{ url_for('restaurant', rid=restaurant['id']) }}"
+               class="restaurant-image-link">
+
+                <div class="restaurant-image-wrapper">
+
+                    <img
+                        src="{{ restaurant['image'] }}"
+                        alt="{{ restaurant['name'] }} food"
+                        class="restaurant-image"
+                        loading="lazy">
+
+                    {% if restaurant['badge'] %}
+                    <span class="restaurant-badge">
+                        {{ restaurant['badge'] }}
+                    </span>
+                    {% endif %}
+
+                </div>
+            </a>
+
+            <div class="restaurant-info">
+
+                <div class="restaurant-title-row">
+                    <h3>{{ restaurant['name'] }}</h3>
+
+                    <span class="restaurant-rating">
+                        ★ {{ restaurant['rating'] }}
+                    </span>
+                </div>
+
+                <p class="restaurant-cuisine">
+                    {{ restaurant['cuisine'] }}
+                </p>
+
+                <div class="restaurant-details">
+                    <span>◷ {{ restaurant['delivery'] }}</span>
+                    <strong>₹{{ restaurant['fee'] }} delivery</strong>
+                </div>
+
+                <a href="{{ url_for('restaurant', rid=restaurant['id']) }}"
+                   class="view-menu-link">
+                    View menu <span>→</span>
+                </a>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <p id="noRestaurants" class="no-results" style="display:none;">
+        No matching restaurants found.
+    </p>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+
+    <p class="section-label">HOW IT WORKS</p>
+
+    <h2>Good food in <span>three steps.</span></h2>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <span class="step-number">01</span>
+            <h3>Choose a restaurant</h3>
+            <p>Explore restaurant menus and find something delicious.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">02</span>
+            <h3>Build your order</h3>
+            <p>Add your favourites to the cart and review your order.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">03</span>
+            <h3>Track your food</h3>
+            <p>Place a demo order and follow its status.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("restaurantSearch");
+    const buttons = document.querySelectorAll(".category-button");
+    const cards = document.querySelectorAll(".restaurant-card");
+    const noResults = document.getElementById("noRestaurants");
+
+    let selectedCategory = "all";
+
+    function filterRestaurants() {
+        const searchText = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+
+            const name = card.dataset.name || "";
+            const cuisine = card.dataset.cuisine || "";
+            const category = card.dataset.category || "";
+
+            const matchesSearch =
+                name.includes(searchText) ||
+                cuisine.includes(searchText) ||
+                category.includes(searchText);
+
+            const matchesCategory =
+                selectedCategory === "all" ||
+                category.includes(selectedCategory) ||
+                cuisine.includes(selectedCategory);
+
+            if (matchesSearch && matchesCategory) {
+                card.style.display = "";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterRestaurants);
+
+    buttons.forEach(function(button) {
+        button.addEventListener("click", function() {
+
+            buttons.forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            selectedCategory = button.dataset.category;
+
+            filterRestaurants();
+        });
+    });
+
+});
+</script>
+{% endblock %}

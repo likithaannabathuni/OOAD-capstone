@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | CraveDash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body class="auth-page">
+
+<div class="auth-layout">
+
+    <section class="auth-banner">
+        <a href="#" class="auth-logo">
+            <span class="logo-icon">C</span>
+            Crave<span>Dash</span>
+        </a>
+
+        <div class="banner-content">
+            <p class="eyebrow">GOOD FOOD. GOOD MOOD.</p>
+            <h1>Your food journey<br><span>starts here.</span></h1>
+            <p>
+                Join CraveDash and explore amazing restaurants,
+                delicious menus and convenient food ordering.
+            </p>
+        </div>
+
+        <div class="banner-footer">
+            Fresh food · Happy moments · Easy ordering
+        </div>
+    </section>
+
+    <section class="auth-main">
+        <div class="auth-card">
+
+            <div class="mobile-logo">
+                Crave<span>Dash</span>
+            </div>
+
+            <p class="form-eyebrow">GET STARTED</p>
+            <h2>Create your account</h2>
+            <p class="form-description">
+                Register now and discover your favourite food.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="auth-alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password (minimum 8 characters)"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

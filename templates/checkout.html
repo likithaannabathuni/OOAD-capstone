@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="shop-page">
+    <div class="shop-heading">
+        <p class="shop-eyebrow">ALMOST THERE</p>
+        <h1>Complete Your Order</h1>
+        <p>Enter your delivery details and select a payment method.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="shop-alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('checkout') }}">
+        <div class="checkout-layout">
+
+            <div class="checkout-main">
+
+                <div class="checkout-card">
+                    <div class="checkout-card-heading">
+                        <span class="checkout-number">01</span>
+                        <div>
+                            <h2>Delivery Information</h2>
+                            <p>Where should we deliver your order?</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-fields">
+
+                        <div class="checkout-field">
+                            <label>Full Name</label>
+                            <input type="text" name="customer"
+                                   placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="checkout-field">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone"
+                                   placeholder="Enter your phone number"
+                                   pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+
+                        <div class="checkout-field full-field">
+                            <label>Delivery Address</label>
+                            <textarea name="address" rows="4"
+                                      placeholder="House number, street, area, city and PIN code"
+                                      required></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="checkout-card">
+                    <div class="checkout-card-heading">
+                        <span class="checkout-number">02</span>
+                        <div>
+                            <h2>Payment Method</h2>
+                            <p>Choose how you want to pay.</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-options">
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment"
+                                   value="Cash on delivery (demo)" checked>
+                            <span class="payment-symbol">💵</span>
+                            <span>
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay when your order arrives</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment"
+                                   value="UPI (demo)">
+                            <span class="payment-symbol">📱</span>
+                            <span>
+                                <strong>UPI Payment</strong>
+                                <small>Demo selection only</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment"
+                                   value="Card (demo)">
+                            <span class="payment-symbol">💳</span>
+                            <span>
+                                <strong>Credit / Debit Card</strong>
+                                <small>Demo selection only</small>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <p class="payment-disclaimer">
+                        This is a demonstration website. Selecting UPI or Card
+                        records your selected method but does not process a real payment.
+                    </p>
+                </div>
+
+            </div>
+
+            <aside class="cart-summary checkout-summary">
+                <h2>Payment Summary</h2>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong>₹{{ "%.2f"|format(subtotal) }}</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Discount</span>
+                    <strong class="discount-value">
+                        - ₹{{ "%.2f"|format(discount) }}
+                    </strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery Fee</span>
+                    <strong>₹{{ "%.2f"|format(fee) }}</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Grand Total</span>
+                    <strong>₹{{ "%.2f"|format(total) }}</strong>
+                </div>
+
+                <button type="submit" class="primary-shop-button">
+                    Place My Order →
+                </button>
+
+                <p class="secure-note">✓ Demo order confirmation</p>
+            </aside>
+
+        </div>
+    </form>
+</section>
+
+{% endblock %}

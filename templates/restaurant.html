@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- RESTAURANT HERO SECTION -->
+<section class="menu-hero">
+    <div class="menu-hero-inner">
+
+        <div class="menu-hero-image">
+            <img src="{{ r.image }}" alt="{{ r.name }}">
+        </div>
+
+        <div class="menu-hero-details">
+            <p class="menu-badge">{{ r.badge or "POPULAR RESTAURANT" }}</p>
+
+            <h1>{{ r.name }}</h1>
+
+            <p class="menu-description">
+                {{ r.description or "Delicious food prepared fresh for you." }}
+            </p>
+
+            <div class="menu-meta">
+                <span>★ {{ r.rating }}</span>
+                <span>·</span>
+                <span>{{ r.cuisine }}</span>
+                <span>·</span>
+                <span>◷ 20–30 min</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MENU SECTION -->
+<section class="food-menu-section">
+
+    <div class="food-menu-heading">
+        <div>
+            <p class="menu-badge">MADE TO SATISFY</p>
+            <h2>Explore the menu</h2>
+        </div>
+
+        <a href="{{ url_for('view_cart') }}" class="view-cart-link">
+            View cart →
+        </a>
+    </div>
+
+
+    <!-- FOOD ITEMS -->
+    <div class="food-menu-grid">
+
+        {% for item in items %}
+
+        <div class="food-menu-card">
+
+            <div class="food-image">
+                {% if item.image %}
+                    <img src="{{ item.image }}" alt="{{ item.name }}">
+                {% else %}
+                    <div class="food-image-placeholder">🍽️</div>
+                {% endif %}
+            </div>
+
+            <div class="food-card-content">
+
+                <div class="food-name-price">
+                    <h3>{{ item.name }}</h3>
+                    <span class="food-price">
+                        ₹{{ "%.2f"|format(item.price) }}
+                    </span>
+                </div>
+
+                <p class="food-description">
+                    {{ item.description or "Freshly prepared and delicious." }}
+                </p>
+
+                <form method="POST" action="{{ url_for('add') }}">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+
+                    <button type="submit" class="add-cart-button">
+                        + Add to cart
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty-menu">
+            No menu items are available at the moment.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
